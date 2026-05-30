@@ -1,0 +1,102 @@
+<%- include('partials/admin-header') %>
+
+<header class="sticky top-0 w-full z-40 bg-white/80 backdrop-blur-md border-b border-slate-200 flex justify-between items-center px-8 py-4">
+    <div class="flex items-center gap-4 bg-slate-100 px-4 py-2.5 rounded-xl w-96 border border-slate-200 focus-within:border-[#e11d48] focus-within:ring-1 focus-within:ring-[#e11d48] transition-all">
+        <span class="material-symbols-outlined text-slate-400">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-sm w-full outline-none font-medium text-slate-700 placeholder-slate-400" placeholder="Tìm kiếm mã vé, tên phim..." type="text"/>
+    </div>
+    <div class="flex items-center gap-6">
+        <a href="/dang-xuat" class="flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-[#e11d48] transition-colors">
+            <span class="material-symbols-outlined text-[20px]">logout</span> Đăng xuất
+        </a>
+    </div>
+</header>
+
+<main class="p-8 flex-1">
+    <div class="mb-8 flex justify-between items-end">
+        <div>
+            <h2 class="text-3xl font-black tracking-tight text-[#0f172a] mb-1">Tổng quan hệ thống</h2>
+            <p class="text-sm text-slate-500 font-medium">Báo cáo hiệu suất hoạt động của CineGo.</p>
+        </div>
+        <div class="bg-white p-1 rounded-xl flex shadow-sm border border-slate-200">
+            <button class="px-5 py-2 bg-[#0f172a] text-white rounded-lg text-xs font-bold uppercase tracking-wider">Hôm nay</button>
+            <button class="px-5 py-2 text-slate-500 hover:text-[#0f172a] rounded-lg text-xs font-bold uppercase tracking-wider transition-colors">Tháng này</button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex justify-between items-start mb-4">
+                <div class="w-12 h-12 bg-rose-50 rounded-xl flex items-center justify-center text-[#e11d48]"><span class="material-symbols-outlined">movie</span></div>
+            </div>
+            <h3 class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Tổng số phim</h3>
+            <p class="text-3xl font-black text-[#0f172a]"><%= stats.totalMovies %></p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex justify-between items-start mb-4">
+                <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600"><span class="material-symbols-outlined">confirmation_number</span></div>
+            </div>
+            <h3 class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Vé đã bán</h3>
+            <p class="text-3xl font-black text-[#0f172a]"><%= stats.totalTickets %></p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex justify-between items-start mb-4">
+                <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600"><span class="material-symbols-outlined">payments</span></div>
+            </div>
+            <h3 class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Doanh thu</h3>
+            <p class="text-3xl font-black text-[#0f172a]"><%= stats.revenue %></p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex justify-between items-start mb-4">
+                <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600"><span class="material-symbols-outlined">group_add</span></div>
+            </div>
+            <h3 class="text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Thành viên mới</h3>
+            <p class="text-3xl font-black text-[#0f172a]"><%= stats.newUsers %></p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col">
+            <h3 class="text-lg font-bold text-[#0f172a] mb-6">Biểu đồ lượng vé bán (Tuần này)</h3>
+            <div class="flex-1 flex items-end gap-3 mt-auto h-48 border-b border-slate-100 pb-2">
+                <div class="w-full bg-slate-100 rounded-t-md relative"><div class="absolute bottom-0 w-full bg-blue-200 rounded-t-md h-[40%]"></div></div>
+                <div class="w-full bg-slate-100 rounded-t-md relative"><div class="absolute bottom-0 w-full bg-blue-200 rounded-t-md h-[60%]"></div></div>
+                <div class="w-full bg-slate-100 rounded-t-md relative"><div class="absolute bottom-0 w-full bg-[#e11d48] rounded-t-md h-[90%] shadow-[0_0_15px_rgba(225,29,72,0.3)]"></div></div>
+                <div class="w-full bg-slate-100 rounded-t-md relative"><div class="absolute bottom-0 w-full bg-blue-200 rounded-t-md h-[50%]"></div></div>
+                <div class="w-full bg-slate-100 rounded-t-md relative"><div class="absolute bottom-0 w-full bg-blue-200 rounded-t-md h-[70%]"></div></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-400 mt-2 uppercase">
+                <span>Thứ 2</span><span>Thứ 3</span><span class="text-[#e11d48]">Thứ 4 (Nay)</span><span>Thứ 5</span><span>Thứ 6</span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h3 class="text-lg font-bold text-[#0f172a] mb-6">Phim đang dẫn đầu</h3>
+            <div class="space-y-4">
+                <% if (typeof topMovies !== 'undefined' && topMovies.length > 0) { %>
+                    <% topMovies.forEach((phim, index) => { %>
+                        <div class="flex items-center gap-4 p-2 rounded-xl hover:bg-slate-50 transition-colors">
+                            <div class="w-12 h-16 bg-slate-200 rounded-lg shrink-0 overflow-hidden relative shadow-sm">
+                                <img src="<%= phim.posterUrl %>" class="w-full h-full object-cover">
+                                <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-t from-black/80 to-transparent"></div>
+                                <span class="absolute bottom-1 right-1.5 text-white text-[10px] font-black">#<%= index + 1 %></span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900 line-clamp-1"><%= phim.title %></h4>
+                                <p class="text-xs text-slate-500 mt-1">Đã bán: <b class="text-[#e11d48]"><%= phim.totalSold %></b> vé</p>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="text-center py-10">
+                        <span class="material-symbols-outlined text-4xl text-slate-300 mb-2">monitoring</span>
+                        <p class="text-sm text-slate-500 font-bold">Chưa có vé nào được bán ra.</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/admin-footer') %>
